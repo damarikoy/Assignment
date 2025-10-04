@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KFC Restaurant</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="kfc.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-danger">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">KFC</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+            <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content text-center">
+      <h2>Welcome to KFC</h2>
+      <p>Delicious fried chicken & fast food you love</p>
+      <a href="#menu" class="btn btn-danger btn-lg">Order Now</a>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section class="menu" id="menu">
+    <h2 class="text-center mb-4">Our Menu</h2>
+    <div class="menu-row d-flex flex-wrap justify-content-center gap-4">
+      <div class="menu-item card" style="width: 18rem;">
+        <img src="https://www.kfc.kz/admin/files/medium/medium_5077.jpg" alt="Family Bucket" class="card-img-top">
+        <div class="card-body">
+          <h5 class="card-title">Family Bucket</h5>
+          <p class="card-text">10 pieces of crispy chicken, fries & Pepsi.</p>
+          <p class="price">$19.99</p>
+          <a href="#" class="btn btn-danger">Buy</a>
+        </div>
+      </div>
+      <div class="menu-item card" style="width: 18rem;">
+        <img src="https://www.kfc.kz/admin/files/medium/medium_5209.jpg" alt="Chicken Burger" class="card-img-top">
+        <div class="card-body">
+          <h5 class="card-title">Chicken Burger</h5>
+          <p class="card-text">Juicy fillet, lettuce, tomato, mayo, soft bun.</p>
+          <p class="price">$5.49</p>
+          <a href="#" class="btn btn-danger">Buy</a>
+        </div>
+      </div>
+      <div class="menu-item card" style="width: 18rem;">
+        <img src="https://www.kfc.kz/admin/files/medium/medium_4578.png" alt="French Fries" class="card-img-top">
+        <div class="card-body">
+          <h5 class="card-title">French Fries</h5>
+          <p class="card-text">Crispy golden fries in all sizes.</p>
+          <p class="price">From $2.49</p>
+          <a href="#" class="btn btn-danger">Buy</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layout Section -->
+  <section class="layout">
+    <div class="container mt-5">
+      <div class="row">
+        <div class="col-lg-6 col-md-12 mb-4">
+          <div class="grid-header bg-danger text-white p-4">Special Offers</div>
+        </div>
+        <div class="col-lg-6 col-md-12 mb-4">
+          <div class="grid-sidebar bg-light p-4">🔥 Today’s Deals</div>
+        </div>
+        <div class="col-12 mb-4">
+          <div class="grid-main bg-light p-4">Discover promotions, discounts, and combos.</div>
+        </div>
+        <div class="col-12">
+          <div class="grid-footer bg-dark text-white p-3 text-center">© 2025 KFC Restaurant</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Carousel Section (9 images with Bootstrap) -->
+  <section class="carousel-section">
+    <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="3" aria-label="Slide 4"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="4" aria-label="Slide 5"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="5" aria-label="Slide 6"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="6" aria-label="Slide 7"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="7" aria-label="Slide 8"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="8" aria-label="Slide 9"></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="https://www.kfc.kz/admin/files/medium/medium_5270.png" class="d-block w-100" alt="Chicken">
+        </div>
+        <div class="carousel-item">
+          <img src="https://www.kfc.kz/admin/files/medium/medium_4846.jpg" class="d-block w-100" alt="Burger">
+        </div>
+        <div class="carousel-item">
+          <img src="https://www.kfc.kz/admin/files/medium/medium_4319.jpg" class="d-block w-100" alt="Fries">
+        </div>
+        <div class="carousel-item">
+          <img src="https://www.kfc.kz/admin/files/medium/medium_4842.jpg" class="d-block w-100" alt="Boxmaster">
+        </div>
+        <div class="carousel-item">
+          <img src="https://www.kfc.kz/admin/files/medium/medium_4897.jpg" class="d-block w-100" alt="Bucket Crocket">
+        </div>
+        <div class="carousel-item">
+          <img src="https://www.kfc.kz/admin/files/medium/medium_5106.jpg" class="d-block w-100" alt="Drinks">
+        </div>
+        <div class="carousel-item">
+          <img src="https://www.kfc.kz/admin/files/medium/medium_5217.png" class="d-block w-100" alt="Dessert">
+        </div>
+        <div class="carousel-item">
+          <img src="https://www.kfc.kz/admin/files/medium/medium_4538.png" class="d-block w-100" alt="Twister">
+        </div>
+        <div class="carousel-item">
+          <img src="https://www.kfc.kz/admin/files/medium/medium_5267.png" class="d-block w-100" alt="Nuggets">
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <h2 class="text-center mb-4">Contact Us</h2>
+    <form class="d-flex flex-column align-items-center" style="max-width: 400px; margin: auto;">
+      <input type="text" class="form-control mb-3" placeholder="Your Name" required>
+      <input type="email" class="form-control mb-3" placeholder="Your Email" required>
+      <textarea rows="4" class="form-control mb-3" placeholder="Your Message"></textarea>
+      <button type="submit" class="btn btn-danger">Send</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-danger text-white text-center py-3">
+    <p>Team Name: XYZ | Members: John Doe, Jane Smith | Group: IT-2409</p>
+  </footer>
+
+  <!-- Bootstrap JS and dependencies -->
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+</body>
+</html>
