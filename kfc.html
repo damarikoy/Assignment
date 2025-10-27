@@ -1,11 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>KFC Restaurant</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="kfc.css">
+  <!-- jQuery (Assignment 7 - Task 0) -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+<!-- jQuery Tasks for A7 -->
+<script src="kfc-jq.js" defer></script>
+
 </head>
 <body>
   <!-- Header -->
@@ -13,98 +19,186 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-danger">
       <div class="container-fluid">
         <a class="navbar-brand" href="#">KFC</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+                aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav">
-            <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
-            <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
-            <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
-            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <div id="navbarNav" class="collapse navbar-collapse">
+          <ul class="navbar-nav ms-auto">
+<li class="nav-item">
+  <a class="nav-link active" href="kfc.html#menu">Home</a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" href="kfc.html#gallery">About</a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" href="kfc.html#contact">Contacts</a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" href="login.html">Account</a>
+</li>
+
           </ul>
         </div>
       </div>
     </nav>
   </header>
 
-  <!-- Hero Section -->
+  <!-- Hero -->
   <section class="hero">
     <div class="hero-content text-center">
-      <h2>Welcome to KFC</h2>
-      <p>Delicious fried chicken & fast food you love</p>
-      <a href="#menu" class="btn btn-danger btn-lg">Order Now</a>
+      <h2 id="heroTitle">Welcome to KFC</h2>
+      <p id="heroSubtitle">Delicious fried chicken & fast food you love</p>
+      <div class="d-flex gap-2 justify-content-center mt-2">
+        <a href="#menu" class="btn btn-danger btn-lg">Order Now</a>
+        <button id="themeToggle" class="btn btn-outline-light">🌙 Night Mode</button>
+      </div>
+      <div class="mt-3">
+        <button id="readMoreBtn" class="btn btn-warning btn-sm" data-target="heroMore">Read more</button>
+        <p id="heroMore" hidden>
+          KFC brings crispy classics, fresh sides, and desserts. Explore our family buckets, iconic burgers, and more — crafted hot and fast.
+        </p>
+      </div>
     </div>
   </section>
 
-  <!-- Menu Section -->
+  <!-- Background changer + Time -->
+  <section class="text-center my-4">
+    <div class="d-flex flex-column align-items-center gap-2">
+      <button id="change-bg-btn" class="btn btn-danger">Change Background</button>
+      <p id="time" class="fw-bold mb-0"></p>
+    </div>
+  </section>
+  <!-- A7: Stats (Task 5) -->
+<section id="statsSection" class="container my-4">
+  <h2 class="text-center mb-3">Today’s KFC Stats</h2>
+  <div class="row g-3 justify-content-center">
+    <div class="col-6 col-md-3">
+      <div class="card text-center p-3 shadow-sm">
+        <div class="h2 fw-bold counter" data-target="12500" aria-live="polite">0</div>
+        <div class="text-muted">Orders served</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card text-center p-3 shadow-sm">
+        <div class="h2 fw-bold counter" data-target="4300" aria-live="polite">0</div>
+        <div class="text-muted">Happy customers</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card text-center p-3 shadow-sm">
+        <div class="h2 fw-bold counter" data-target="27" aria-live="polite">0</div>
+        <div class="text-muted">Branches</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- A7: Copy to Clipboard (Task 8) -->
+<section id="promoCopy" class="container my-4 text-center">
+  <h2 class="h4 mb-2">Today’s Promo Code</h2>
+  <pre id="promoText" class="copy-snippet" tabindex="0">KFC-HELLO-25</pre>
+  <button class="btn btn-danger mt-2 copy-btn" data-copy-target="promoText" aria-label="Copy promo code">
+    <span class="icon" aria-hidden="true">📋</span>
+    <span class="btn-text">Copy</span>
+  </button>
+  <span class="tooltip small ms-2" role="status" aria-live="polite"></span>
+</section>
+
+
+  <!-- FAQ -->
+  <section class="faq container" id="faq">
+    <h2 class="text-center mb-4">Frequently Asked Questions</h2>
+    <div class="accordion" id="faqAccordion">
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+          <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+            What is the KFC menu?
+          </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            The KFC menu includes fried chicken, burgers, fries, and various sides.
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingTwo">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+            How can I place an order?
+          </button>
+        </h2>
+        <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            You can order online or visit our stores.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
   <section class="menu" id="menu">
-    <h2 class="text-center mb-4">Our Menu</h2>
+    <h2 class="text-center mb-3">Our Menu</h2>
+
+    <div class="container mb-3">
+      <label for="priceFilter" class="fw-semibold me-2">Filter by price:</label>
+      <select id="priceFilter" class="form-select w-auto d-inline-block">
+        <option value="all">All</option>
+        <option value="under10">Under $10</option>
+        <option value="10to20">$10–$20</option>
+        <option value="over20">Over $20</option>
+      </select>
+    </div>
+
     <div class="menu-row d-flex flex-wrap justify-content-center gap-4">
-      <div class="menu-item card" style="width: 18rem;">
+      <div class="menu-item card" style="width: 18rem;" data-price="19.99">
         <img src="https://www.kfc.kz/admin/files/medium/medium_5077.jpg" alt="Family Bucket" class="card-img-top">
         <div class="card-body">
           <h5 class="card-title">Family Bucket</h5>
           <p class="card-text">10 pieces of crispy chicken, fries & Pepsi.</p>
           <p class="price">$19.99</p>
-          <a href="#" class="btn btn-danger">Buy</a>
+          <button class="btn btn-danger buy-btn" data-name="Family Bucket">Buy</button>
         </div>
       </div>
-      <div class="menu-item card" style="width: 18rem;">
+      <div class="menu-item card" style="width: 18rem;" data-price="5.49">
         <img src="https://www.kfc.kz/admin/files/medium/medium_5209.jpg" alt="Chicken Burger" class="card-img-top">
         <div class="card-body">
           <h5 class="card-title">Chicken Burger</h5>
           <p class="card-text">Juicy fillet, lettuce, tomato, mayo, soft bun.</p>
           <p class="price">$5.49</p>
-          <a href="#" class="btn btn-danger">Buy</a>
+          <button class="btn btn-danger buy-btn" data-name="Chicken Burger">Buy</button>
         </div>
       </div>
-      <div class="menu-item card" style="width: 18rem;">
+      <div class="menu-item card" style="width: 18rem;" data-price="2.49">
         <img src="https://www.kfc.kz/admin/files/medium/medium_4578.png" alt="French Fries" class="card-img-top">
         <div class="card-body">
           <h5 class="card-title">French Fries</h5>
           <p class="card-text">Crispy golden fries in all sizes.</p>
           <p class="price">From $2.49</p>
-          <a href="#" class="btn btn-danger">Buy</a>
+          <button class="btn btn-danger buy-btn" data-name="French Fries">Buy</button>
+          
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- Layout Section -->
-  <section class="layout">
-    <div class="container mt-5">
-      <div class="row">
-        <div class="col-lg-6 col-md-12 mb-4">
-          <div class="grid-header bg-danger text-white p-4">Special Offers</div>
-        </div>
-        <div class="col-lg-6 col-md-12 mb-4">
-          <div class="grid-sidebar bg-light p-4">🔥 Today’s Deals</div>
-        </div>
-        <div class="col-12 mb-4">
-          <div class="grid-main bg-light p-4">Discover promotions, discounts, and combos.</div>
-        </div>
-        <div class="col-12">
-          <div class="grid-footer bg-dark text-white p-3 text-center">© 2025 KFC Restaurant</div>
-        </div>
+    <!-- Rating -->
+    <div class="container mt-4 text-center">
+      <div id="rating" class="rating" aria-label="Rate this page">
+        <span class="star" data-value="1">★</span>
+        <span class="star" data-value="2">★</span>
+        <span class="star" data-value="3">★</span>
+        <span class="star" data-value="4">★</span>
+        <span class="star" data-value="5">★</span>
       </div>
+      <p id="ratingText" class="small text-muted mt-2"></p>
     </div>
   </section>
 
-  <!-- Carousel Section (9 images with Bootstrap) -->
-  <section class="carousel-section">
+  <!-- Carousel (9 images) -->
+  <section class="carousel-section" id="gallery">
     <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
-      <div class="carousel-indicators">
-        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
-        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
-        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="3" aria-label="Slide 4"></button>
-        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="4" aria-label="Slide 5"></button>
-        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="5" aria-label="Slide 6"></button>
-        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="6" aria-label="Slide 7"></button>
-        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="7" aria-label="Slide 8"></button>
-        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="8" aria-label="Slide 9"></button>
-      </div>
       <div class="carousel-inner">
         <div class="carousel-item active">
           <img src="https://www.kfc.kz/admin/files/medium/medium_5270.png" class="d-block w-100" alt="Chicken">
@@ -134,35 +228,57 @@
           <img src="https://www.kfc.kz/admin/files/medium/medium_5267.png" class="d-block w-100" alt="Nuggets">
         </div>
       </div>
-      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+      <button class="carousel-control-prev" type="button"
+              data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
         <span class="carousel-control-prev-icon" aria-hidden="true"></span>
         <span class="visually-hidden">Previous</span>
       </button>
-      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+      <button class="carousel-control-next" type="button"
+              data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
         <span class="carousel-control-next-icon" aria-hidden="true"></span>
         <span class="visually-hidden">Next</span>
       </button>
     </div>
   </section>
 
-  <!-- Contact Section -->
+  <!-- Tips -->
+  <section class="container my-4">
+    <h3 class="h5 text-center">Tips</h3>
+    <ul id="tipsList" class="small text-muted d-flex flex-column gap-1 align-items-center"></ul>
+  </section>
+
+  <!-- Contact -->
   <section class="contact" id="contact">
     <h2 class="text-center mb-4">Contact Us</h2>
-    <form class="d-flex flex-column align-items-center" style="max-width: 400px; margin: auto;">
-      <input type="text" class="form-control mb-3" placeholder="Your Name" required>
-      <input type="email" class="form-control mb-3" placeholder="Your Email" required>
-      <textarea rows="4" class="form-control mb-3" placeholder="Your Message"></textarea>
-      <button type="submit" class="btn btn-danger">Send</button>
-    </form>
+    <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#contactModal">Contact Us</button>
+
+    <div id="contactModal" class="modal fade" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 id="contactModalLabel" class="modal-title">Contact Us</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="contactForm">
+              <input id="contactName" class="form-control mb-2" placeholder="Your Name" required>
+              <input id="contactEmail" type="email" class="form-control mb-2" placeholder="Your Email" required>
+              <textarea id="contactMsg" class="form-control mb-2" placeholder="Your Message" required></textarea>
+              <button type="submit" class="btn btn-danger w-100">Send</button>
+            </form>
+            <div id="contactResult" class="mt-2 small"></div>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- Footer -->
   <footer class="bg-danger text-white text-center py-3">
-    <p>Team Name: XYZ | Members: John Doe, Jane Smith | Group: IT-2409</p>
+    <p class="mb-0">Couriers</p>
   </footer>
 
-  <!-- Bootstrap JS and dependencies -->
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="kfc.js" defer></script>
 </body>
 </html>

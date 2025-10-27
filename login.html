@@ -5,38 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Account – Couriers</title>
 
-  <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="login.css">
+  <!-- jQuery (A7 - Task 0) -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 
-  <!-- Responsive typography ONLY (без кастомных отступов/паддингов) -->
-  <style>
-    /* Part 1 — Media Queries: Responsive Typography */
-    h1, h2 { line-height: 1.2; }
-    p { line-height: 1.6; }
+<!-- jQuery tasks for Login page (A7) -->
+<script src="login-jq.js" defer></script>
 
-    /* Mobile */
-    @media (max-width: 576px) {
-      h1 { font-size: 1.6rem; }
-      h2 { font-size: 1.2rem; }
-      p, label, .form-text { font-size: 0.95rem; }
-    }
-    /* Tablet */
-    @media (min-width: 577px) and (max-width: 992px) {
-      h1 { font-size: 2rem; }
-      h2 { font-size: 1.4rem; }
-      p, label, .form-text { font-size: 1rem; }
-    }
-    /* Desktop */
-    @media (min-width: 993px) {
-      h1 { font-size: 2.4rem; }
-      h2 { font-size: 1.6rem; }
-      p, label, .form-text { font-size: 1.05rem; }
-    }
-  </style>
 </head>
 <body class="bg-light text-dark">
 
-  <!-- Bootstrap Navbar (Part 2 Task 5) -->
+  <!-- Navbar -->
   <nav class="navbar navbar-expand-lg navbar-dark bg-danger" aria-label="Main navigation">
     <div class="container">
       <a class="navbar-brand fw-bold" href="#">Couriers</a>
@@ -56,15 +36,47 @@
     </div>
   </nav>
 
-  <!-- Header / Hero -->
+  <!-- Header -->
   <header class="bg-dark text-white py-5">
     <div class="container text-center">
       <h1 class="fw-bold mb-2">Account</h1>
-      <p class="mb-0">Sign in or create a new account to continue.</p>
+      <p class="mb-0" id="greeting" aria-live="polite">Sign in or create a new account to continue.</p>
+      <button class="btn btn-outline-light mt-3" id="themeToggle" aria-pressed="false" aria-label="Toggle theme">
+        🌙 Night Mode
+      </button>
     </div>
   </header>
+  <!-- A7: Stats (Task 5) -->
+<section id="accountStats" class="container my-4">
+  <div class="row g-3 justify-content-center">
+    <div class="col-6 col-md-3">
+      <div class="card text-center p-3 shadow-sm">
+        <div class="h3 fw-bold counter" data-target="8240" aria-live="polite">0</div>
+        <div class="text-muted">Users</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card text-center p-3 shadow-sm">
+        <div class="h3 fw-bold counter" data-target="37" aria-live="polite">0</div>
+        <div class="text-muted">Today sign-ups</div>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <!-- Forms in Bootstrap Grid (Part 2 Task 3 + Spacing Utilities Task 4) -->
+<!-- A7: Referral / Promo Copy (Task 8) -->
+<section id="referral" class="container my-4 text-center">
+  <h2 class="h5 mb-2">Referral Code</h2>
+  <pre id="refCode" class="copy-snippet" tabindex="0">JOIN-KFC-2025</pre>
+  <button class="btn btn-danger mt-2 copy-btn" data-copy-target="refCode" aria-label="Copy referral code">
+    <span class="icon" aria-hidden="true">📋</span>
+    <span class="btn-text">Copy</span>
+  </button>
+  <span class="tooltip small ms-2" role="status" aria-live="polite"></span>
+</section>
+
+
+  <!-- Main -->
   <main class="container py-5">
     <div class="row g-4 justify-content-center">
       <!-- Login Card -->
@@ -73,25 +85,34 @@
           <div class="card-body p-4">
             <h2 class="h4 mb-3">Login</h2>
 
-            <!-- Input group example + form-control (Part 2 Task 9) -->
-            <div class="mb-3">
-              <label for="login-email" class="form-label">Email</label>
-              <div class="input-group">
-                <span class="input-group-text" id="login-email-addon">@</span>
-                <input type="email" class="form-control" id="login-email" aria-describedby="login-email-addon" placeholder="name@example.com" required>
+            <form id="loginForm" novalidate>
+              <div class="mb-3">
+                <label for="login-email" class="form-label">Email</label>
+                <div class="input-group">
+                  <span class="input-group-text" id="login-email-addon">@</span>
+                  <input type="email" class="form-control" id="login-email" aria-describedby="login-email-addon"
+                         placeholder="name@example.com" required>
+                </div>
+                <div class="error-message" id="emailError" aria-live="assertive">Please enter a valid email.</div>
               </div>
-            </div>
 
-            <div class="mb-3">
-              <label for="login-password" class="form-label">Password</label>
-              <input type="password" class="form-control" id="login-password" placeholder="Enter password" required>
-              <div class="form-text">Use 8+ characters with numbers and symbols.</div>
-            </div>
+              <div class="mb-3">
+                <label for="login-password" class="form-label">Password</label>
+                <div class="input-group">
+                  <input type="password" class="form-control" id="login-password" placeholder="Enter password" required>
+                  <button class="btn btn-outline-secondary" type="button" id="toggleLoginPwd" aria-label="Show password">Show</button>
+                </div>
+                <div class="form-text">Use 8+ characters with numbers and symbols.</div>
+                <div class="error-message" id="passwordError" aria-live="assertive">
+                  Please enter a valid password (at least 8 characters).
+                </div>
+              </div>
 
-            <!-- Buttons (Part 2 Task 6) -->
-            <div class="d-grid gap-2">
-              <button type="button" class="btn btn-danger btn-lg">Login</button>
-            </div>
+              <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-danger btn-lg">Login</button>
+                <button type="button" class="btn btn-outline-secondary" id="clearLogin">Clear</button>
+              </div>
+            </form>
 
             <p class="text-center mt-3 mb-0">
               No account?
@@ -103,8 +124,8 @@
       </div>
 
       <!-- Register Card -->
-      <div class="col-12 col-md-6 col-lg-5" id="register-card">
-        <div class="card shadow-sm h-100 d-none">
+      <div class="col-12 col-md-6 col-lg-5" id="register-card" hidden>
+        <div class="card shadow-sm h-100">
           <div class="card-body p-4">
             <h2 class="h4 mb-3">Register</h2>
 
@@ -112,26 +133,40 @@
               <div class="col-12">
                 <label for="reg-name" class="form-label">Name</label>
                 <input type="text" class="form-control" id="reg-name" placeholder="Your name" required>
+                <div class="error-message" id="nameError" aria-live="assertive">Please enter your name.</div>
               </div>
 
               <div class="col-12">
                 <label for="reg-email" class="form-label">Email</label>
                 <input type="email" class="form-control" id="reg-email" placeholder="name@example.com" required>
+                <div class="error-message" id="regEmailError" aria-live="assertive">Please enter a valid email.</div>
               </div>
 
               <div class="col-12 col-sm-6">
                 <label for="reg-password" class="form-label">Password</label>
                 <input type="password" class="form-control" id="reg-password" placeholder="Enter password" required>
-              </div>
-              <div class="col-12 col-sm-6">
-                <label for="reg-confirm" class="form-label">Confirm password</label>
-                <input type="password" class="form-control" id="reg-confirm" placeholder="Repeat password" required>
+                <div class="error-message" id="regPasswordError" aria-live="assertive">
+                  Password must be at least 8 characters and meet rules below.
+                </div>
               </div>
 
-              <!-- Button group (Part 2 Task 6: btn-group) -->
+              <div class="col-12 col-sm-6">
+                <label for="reg-confirm" class="form-label">Confirm password</label>
+                <div class="input-group">
+                  <input type="password" class="form-control" id="reg-confirm" placeholder="Repeat password" required>
+                  <button class="btn btn-outline-secondary" type="button" id="toggleRegPwd" aria-label="Show password">Show</button>
+                </div>
+                <div class="error-message" id="confirmPasswordError" aria-live="assertive">Passwords do not match.</div>
+              </div>
+
+              <!-- Dynamic tips area (Arrays + map) -->
+              <div class="col-12">
+                <ul id="pwdTips" class="small text-muted mb-0"></ul>
+              </div>
+
               <div class="col-12">
                 <div class="btn-group d-flex" role="group" aria-label="Register actions">
-                  <button type="button" class="btn btn-danger btn-lg">Register</button>
+                  <button type="button" class="btn btn-danger btn-lg" id="register-btn">Register</button>
                   <button type="button" class="btn btn-outline-danger btn-lg" id="show-login"
                           aria-controls="register-card" aria-expanded="true">Back to Login</button>
                 </div>
@@ -148,35 +183,14 @@
     </div>
   </main>
 
-  <!-- Accessible Footer (Part 2 Task 10: semantics + contrast) -->
+  <!-- Footer -->
   <footer class="bg-danger text-white py-3 mt-auto">
     <div class="container text-center">
       <p class="mb-0">Team: Couriers | Members: Mariya, Gulnaz, Aisultan, Karina</p>
     </div>
   </footer>
 
-  <!-- Bootstrap Bundle JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
-  <!-- Small JS to toggle forms (uses Bootstrap utility d-none, no custom spacing) -->
-  <script>
-    const registerCard = document.getElementById('register-card');
-    const showRegisterBtn = document.getElementById('show-register');
-    const showLoginBtn = document.getElementById('show-login');
-
-    if (showRegisterBtn) {
-      showRegisterBtn.addEventListener('click', () => {
-        registerCard.querySelector('.card').classList.remove('d-none');
-        registerCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    }
-    if (showLoginBtn) {
-      showLoginBtn.addEventListener('click', () => {
-        registerCard.querySelector('.card').classList.add('d-none');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    }
-  </script>
+  <script src="login.js" defer></script>
 </body>
 </html>
-
